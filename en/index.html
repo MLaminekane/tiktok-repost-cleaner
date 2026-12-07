@@ -43,7 +43,7 @@
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Can you delete all your TikTok reposts at once?","acceptedAnswer":{"@type":"Answer","text":"TikTok has no button to remove them all. This script removes your reposts one by one for you, automatically, until the last one."}},
 {"@type":"Question","name":"Is it safe?","acceptedAnswer":{"@type":"Answer","text":"The script makes no network requests, never reads passwords or login credentials, and sends nothing. It only clicks buttons on the page. The code is short, commented and public on GitHub."}},
-{"@type":"Question","name":"Does it work on a phone?","acceptedAnswer":{"@type":"Answer","text":"Not in the TikTok app. In Safari or Chrome on mobile, using the desktop site mode, the bookmarklet may work, but this is experimental. A computer is the reliable way."}},
+{"@type":"Question","name":"Does it work on a phone?","acceptedAnswer":{"@type":"Answer","text":"No. The script runs from a browser on a computer (Chrome, Edge or Firefox). The TikTok app can't run scripts."}},
 {"@type":"Question","name":"How long does it take?","acceptedAnswer":{"@type":"Answer","text":"At Rapide (fast) speed, expect about one to two seconds per repost, plus the time each post takes to load."}}]}
 ]}
 </script>
@@ -55,7 +55,6 @@
     Repost Cleaner
   </a>
   <a class="l" href="#how">How it works</a>
-  <a class="l" href="#mobile">On mobile</a>
   <a class="l" href="#security">Security</a>
   <a class="l" href="#faq">FAQ</a>
   <a class="l" href="https://github.com/MLaminekane/tiktok-repost-cleaner">GitHub</a>
@@ -120,37 +119,6 @@
   </div>
 </section>
 
-<section class="band pink" id="mobile">
-  <div class="wrap">
-    <h2>On a phone <span class="tag">experimental</span></h2>
-    <p>The TikTok app can't run scripts. In your phone's browser, using desktop site mode, the bookmarklet may work. It hasn't been tested on every phone: a computer is the reliable way.</p>
-    <div class="two">
-      <div class="card" data-msgbox>
-        <h3>iPhone, with Safari</h3>
-        <ol>
-          <li>Tap <button class="btn" type="button" data-copy="bookmark">Copy the bookmarklet</button></li>
-          <li>Bookmark this page, then edit that bookmark: name it “Clean reposts” and paste the copied text in place of the address.</li>
-          <li>Open tiktok.com in Safari, tap <strong>aA</strong> then <strong>Request Desktop Website</strong>, and log in.</li>
-          <li>Profile, Reposts tab, open the first post.</li>
-          <li>Open your bookmarks and tap “Clean reposts”.</li>
-        </ol>
-        <div class="msg" role="status" aria-live="polite"></div>
-      </div>
-      <div class="card" data-msgbox>
-        <h3>Android, with Chrome</h3>
-        <ol>
-          <li>Tap <button class="btn" type="button" data-copy="bookmark">Copy the bookmarklet</button></li>
-          <li>Bookmark this page (star), then edit it: name “Clean reposts”, and paste the copied text into the URL.</li>
-          <li>Open tiktok.com, menu <strong>⋮</strong>, tick <strong>Desktop site</strong>, and log in.</li>
-          <li>Profile, Reposts tab, open the first post.</li>
-          <li>In the address bar, type “Clean reposts” and tap the suggested bookmark.</li>
-        </ol>
-        <div class="msg" role="status" aria-live="polite"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="band" id="security">
   <div class="wrap two">
     <div>
@@ -173,7 +141,7 @@
     <h2>Frequently asked questions</h2>
     <details open><summary>Can you delete all your TikTok reposts at once?</summary><p>TikTok has no button to remove them all. This script removes your reposts one by one for you, automatically, until the last one.</p></details>
     <details><summary>Is it safe?</summary><p>The script makes no network requests, never reads passwords or login credentials, and sends nothing. It only clicks buttons on the page. The code is short, commented and public on GitHub.</p></details>
-    <details><summary>Does it work on a phone?</summary><p>Not in the TikTok app. In Safari or Chrome on mobile, using the desktop site mode, the bookmarklet may work, but this is experimental. A computer is the reliable way.</p></details>
+    <details><summary>Does it work on a phone?</summary><p>No. The script runs from a browser on a computer (Chrome, Edge or Firefox). The TikTok app can't run scripts.</p></details>
     <details><summary>How long does it take?</summary><p>At Rapide (fast) speed, expect about one to two seconds per repost, plus the time each post takes to load.</p></details>
     <details><summary>Chrome won't let me paste into the console</summary><p>That's a normal safeguard. Type <code>allow pasting</code> in the console, press Enter, then paste again.</p></details>
     <details><summary>The “Échecs” (failed) counter keeps going up</summary><p>The script checks every removal. If one doesn't go through, it retries more slowly, then lowers the speed on its own. If failures continue, TikTok is temporarily limiting you: wait about 15 minutes and restart at Normale speed.</p></details>

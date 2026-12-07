@@ -19,10 +19,6 @@ Fonctionne sur **ordinateur** (Chrome, Edge, Firefox), pas sur téléphone.
 
 Le plus simple : va sur le [site](https://tiktok-repost-cleaner-rho.vercel.app/), clique **Copier le script**, ou glisse le **favori** dans ta barre de favoris.
 
-### Sur téléphone (expérimental)
-
-L'application TikTok ne peut pas lancer de script. Dans Safari (iPhone) ou Chrome (Android), en mode « site pour ordinateur », le favori peut fonctionner : les étapes détaillées sont sur le site, section *Sur téléphone*.
-
 ### Ce que fait le script
 
 Pour chaque publication :

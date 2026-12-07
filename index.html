@@ -43,7 +43,7 @@
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Peut-on supprimer tous ses reposts TikTok d'un coup ?","acceptedAnswer":{"@type":"Answer","text":"TikTok ne propose pas de bouton pour tout supprimer. Ce script retire les republications une par une à ta place, automatiquement, jusqu'à la dernière."}},
 {"@type":"Question","name":"Est-ce que c'est sûr ?","acceptedAnswer":{"@type":"Answer","text":"Le script ne fait aucune requête réseau, ne lit ni mot de passe ni identifiant de connexion et n'envoie rien. Il clique seulement sur les boutons de la page. Le code est court, commenté et public sur GitHub."}},
-{"@type":"Question","name":"Est-ce que ça marche sur téléphone ?","acceptedAnswer":{"@type":"Answer","text":"Pas dans l'application TikTok. Dans Safari ou Chrome sur mobile, en mode « site pour ordinateur », le favori peut fonctionner, mais ce mode est expérimental. L'ordinateur reste la méthode fiable."}},
+{"@type":"Question","name":"Est-ce que ça marche sur téléphone ?","acceptedAnswer":{"@type":"Answer","text":"Non. Le script se lance depuis un navigateur sur ordinateur (Chrome, Edge ou Firefox). L'application TikTok ne peut pas lancer de script."}},
 {"@type":"Question","name":"Combien de temps ça prend ?","acceptedAnswer":{"@type":"Answer","text":"En vitesse Rapide, compte environ une à deux secondes par repost, plus le temps de chargement de chaque publication."}}]}
 ]}
 </script>
@@ -55,7 +55,6 @@
     Nettoyeur de reposts
   </a>
   <a class="l" href="#comment">Comment ça marche</a>
-  <a class="l" href="#mobile">Sur mobile</a>
   <a class="l" href="#securite">Sécurité</a>
   <a class="l" href="#faq">FAQ</a>
   <a class="l" href="https://github.com/MLaminekane/tiktok-repost-cleaner">GitHub</a>
@@ -120,37 +119,6 @@
   </div>
 </section>
 
-<section class="band pink" id="mobile">
-  <div class="wrap">
-    <h2>Sur téléphone <span class="tag">expérimental</span></h2>
-    <p>L'application TikTok ne peut pas lancer de script. Dans le navigateur du téléphone, en mode « site pour ordinateur », le favori peut fonctionner. Ce mode n'a pas été testé sur tous les téléphones : l'ordinateur reste la méthode fiable.</p>
-    <div class="two">
-      <div class="card" data-msgbox>
-        <h3>iPhone, avec Safari</h3>
-        <ol>
-          <li>Touche <button class="btn" type="button" data-copy="bookmark">Copier le favori</button></li>
-          <li>Ajoute cette page aux favoris, puis modifie ce favori : nomme-le « Nettoyer reposts » et colle le texte copié à la place de l'adresse.</li>
-          <li>Ouvre tiktok.com dans Safari, touche <strong>aA</strong> puis <strong>Demander le site pour ordinateur</strong>, et connecte-toi.</li>
-          <li>Profil, onglet Republications, ouvre la première publication.</li>
-          <li>Ouvre tes favoris et touche « Nettoyer reposts ».</li>
-        </ol>
-        <div class="msg" role="status" aria-live="polite"></div>
-      </div>
-      <div class="card" data-msgbox>
-        <h3>Android, avec Chrome</h3>
-        <ol>
-          <li>Touche <button class="btn" type="button" data-copy="bookmark">Copier le favori</button></li>
-          <li>Ajoute cette page aux favoris (étoile), puis modifie-le : nom « Nettoyer reposts », et colle le texte copié dans l'adresse.</li>
-          <li>Ouvre tiktok.com, menu <strong>⋮</strong>, coche <strong>Version pour ordinateur</strong>, et connecte-toi.</li>
-          <li>Profil, onglet Republications, ouvre la première publication.</li>
-          <li>Dans la barre d'adresse, tape « Nettoyer reposts » et touche le favori proposé.</li>
-        </ol>
-        <div class="msg" role="status" aria-live="polite"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="band" id="securite">
   <div class="wrap two">
     <div>
@@ -173,7 +141,7 @@
     <h2>Questions fréquentes</h2>
     <details open><summary>Peut-on supprimer tous ses reposts TikTok d'un coup ?</summary><p>TikTok ne propose pas de bouton pour tout supprimer. Ce script retire les republications une par une à ta place, automatiquement, jusqu'à la dernière.</p></details>
     <details><summary>Est-ce que c'est sûr ?</summary><p>Le script ne fait aucune requête réseau, ne lit ni mot de passe ni identifiant de connexion et n'envoie rien. Il clique seulement sur les boutons de la page. Le code est court, commenté et public sur GitHub.</p></details>
-    <details><summary>Est-ce que ça marche sur téléphone ?</summary><p>Pas dans l'application TikTok. Dans Safari ou Chrome sur mobile, en mode « site pour ordinateur », le favori peut fonctionner, mais ce mode est expérimental. L'ordinateur reste la méthode fiable.</p></details>
+    <details><summary>Est-ce que ça marche sur téléphone ?</summary><p>Non. Le script se lance depuis un navigateur sur ordinateur (Chrome, Edge ou Firefox). L'application TikTok ne peut pas lancer de script.</p></details>
     <details><summary>Combien de temps ça prend ?</summary><p>En vitesse Rapide, compte environ une à deux secondes par repost, plus le temps de chargement de chaque publication.</p></details>
     <details><summary>Chrome refuse de coller dans la console</summary><p>C'est une protection normale. Tape <code>allow pasting</code> dans la console, appuie sur Entrée, puis colle à nouveau.</p></details>
     <details><summary>Le compteur « Échecs » augmente</summary><p>Le script vérifie chaque suppression. Si elle ne passe pas, il réessaie plus lentement, puis baisse la vitesse tout seul. Si les échecs continuent, TikTok bloque temporairement : attends un quart d'heure et relance en vitesse Normale.</p></details>
