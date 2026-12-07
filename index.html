@@ -55,7 +55,6 @@
     Nettoyeur de reposts
   </a>
   <a class="l" href="#comment">Comment ça marche</a>
-  <a class="l" href="#securite">Sécurité</a>
   <a class="l" href="#faq">FAQ</a>
   <a class="l" href="https://github.com/MLaminekane/tiktok-repost-cleaner">GitHub</a>
   <a class="l lang" href="en/" hreflang="en" lang="en">English</a>
@@ -115,23 +114,6 @@
           <tr><td>Normale</td><td>Si les échecs s'accumulent.</td></tr>
         </tbody>
       </table>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="securite">
-  <div class="wrap two">
-    <div>
-      <h2>Sûr, et tu peux le vérifier</h2>
-      <p>Le script ne fait <strong>aucune requête réseau</strong>, ne lit <strong>ni mot de passe ni identifiant de connexion</strong> et n'envoie rien à personne. Il ne stocke qu'un drapeau de session, effacé quand tu fermes l'onglet. Il se contente de cliquer sur les boutons de la page, comme tu le ferais.</p>
-      <p>Ce site non plus ne charge rien d'extérieur : pas de publicité, pas de mesure d'audience.</p>
-      <p><strong>Règle d'or :</strong> ne colle jamais dans la console un script que tu n'as pas lu, ni une copie publiée ailleurs. Utilise uniquement le code de ce site ou du <a href="https://github.com/MLaminekane/tiktok-repost-cleaner">dépôt GitHub</a>.</p>
-    </div>
-    <div class="card">
-      <h3>Vérifie toi-même</h3>
-      <p class="note">Cette commande, lancée dans le dépôt, ne doit rien trouver :</p>
-      <pre>grep -nE "fetch|XMLHttpRequest|WebSocket|sendBeacon|cookie|localStorage|eval\(|new Function|import\(" src/supprimer-reposts.js</pre>
-      <details><summary>Voir le code complet du script</summary><pre data-src></pre></details>
     </div>
   </div>
 </section>
