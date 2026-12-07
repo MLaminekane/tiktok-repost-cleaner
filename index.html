@@ -1,468 +1,194 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-copied="Script copié. Colle-le dans la console de TikTok." data-copiedbm="Favori copié. Colle-le comme adresse (URL) d'un nouveau favori." data-copyfail="Copie bloquée : ouvre « Voir le code du script » plus bas et copie-le à la main." data-dragme="Glisse ce bouton dans ta barre de favoris, ne clique pas dessus ici." data-removed="Supprimés">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Nettoyeur de reposts TikTok</title>
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0b0b,#eaf5ef);--em:light-dark(#00a86b,#00a86b);--emk:light-dark(#00704a,#5fe0ad);--pk:light-dark(#ffd6e0,#3a1f28);--mut:light-dark(#4a4a4a,#a9c2b6);--line:light-dark(#0b0b0b,#2b4a3c);--card:light-dark(#f6faf8,#0a2218)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{height:auto}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
-h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
-h1{font-size:clamp(32px,5vw,52px);text-wrap:balance}
-h2{font-size:clamp(24px,3vw,32px);margin-bottom:16px}
-h3{font-size:19px;margin-bottom:6px}
-p{margin:0 0 12px;max-width:66ch}
-.top{border-bottom:2px solid var(--line);padding:28px 0 22px}
-.top p{color:var(--mut);margin-top:12px;font-size:17px}
-.box{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border-bottom:2px solid var(--line)}
-.tool{background:var(--em);color:#fff;padding:clamp(22px,3vw,40px)}
-.tool h2{color:#fff}
-.tool p{color:#f0fff8}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 10px}
-button,.bm{font:600 16px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:48px;padding:0 20px;border-radius:10px;border:2px solid #0b0b0b;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
-.b1{background:#0b0b0b;color:#fff}
-.b1:hover{background:#222}
-.b2,.bm{background:#fff;color:#0b0b0b}
-.b2:hover,.bm:hover{background:#ffd6e0}
-button:focus-visible,.bm:focus-visible,summary:focus-visible{outline:3px solid #ffd6e0;outline-offset:3px}
-.ok{min-height:24px;font-weight:600;color:#fff}
-.bmrow{margin-top:18px;padding-top:16px;border-top:1px solid #ffffff66}
-.bmrow p{font-size:15px}
-.pic{background:var(--pk);display:flex;align-items:center;justify-content:center;padding:24px}
-.fig{position:relative;width:100%;aspect-ratio:4/3;max-width:560px}
-.fig svg{position:absolute;inset:0;width:100%;height:100%}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:2px solid var(--line)}
-.step{padding:24px 22px;border-right:2px solid var(--line)}
-.step:last-child{border-right:0}
-.n{font-size:44px;font-weight:800;color:var(--emk);line-height:1}
-.step p{font-size:15px;color:var(--mut);margin-top:6px}
-kbd{font:600 13px/1 system-ui,sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:3px 6px;white-space:nowrap;color:var(--ink)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;padding-block:36px}
-.warn{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
-details{border-top:1px solid var(--line);padding:12px 0}
-details:last-child{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-weight:600;min-height:28px}
-details p{margin-top:8px;color:var(--mut);font-size:15px}
-.code{margin-top:24px}
-pre{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:320px}
-foot{display:block;padding:24px 0 40px;color:var(--mut);font-size:14px}
-.tick{animation:pop .5s ease}
-@keyframes pop{0%{transform:scale(1.15)}100%{transform:scale(1)}}
-@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step:nth-child(2){border-right:0}.step:nth-child(-n+2){border-bottom:2px solid var(--line)}}
-@media(max-width:700px){.box{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr);gap:24px}}
-@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.step{border-right:0;border-bottom:2px solid var(--line)}.step:last-child{border-bottom:0}}
-@media(prefers-reduced-motion:reduce){.tick{animation:none}}
-</style>
+<title>Supprimer tous ses reposts TikTok en une fois (gratuit)</title>
+<meta name="description" content="Supprime toutes tes republications TikTok d'un coup, automatiquement, depuis ton navigateur. Gratuit, open source, aucune donnée envoyée. Vidéos et posts photo.">
+<link rel="canonical" href="https://tiktok-repost-cleaner-rho.vercel.app/">
+<link rel="alternate" hreflang="fr" href="https://tiktok-repost-cleaner-rho.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://tiktok-repost-cleaner-rho.vercel.app/en/">
+<link rel="alternate" hreflang="x-default" href="https://tiktok-repost-cleaner-rho.vercel.app/en/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#00a86b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="Nettoyeur de reposts TikTok">
+<meta property="og:title" content="Supprimer tous ses reposts TikTok en une fois">
+<meta property="og:description" content="Un script gratuit et open source qui retire toutes tes republications TikTok à ta place. Aucune donnée envoyée.">
+<meta property="og:url" content="https://tiktok-repost-cleaner-rho.vercel.app/">
+<meta property="og:image" content="https://tiktok-repost-cleaner-rho.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Supprimer tous ses reposts TikTok en une fois">
+<meta name="twitter:description" content="Script gratuit et open source : retire toutes tes republications TikTok automatiquement.">
+<meta name="twitter:image" content="https://tiktok-repost-cleaner-rho.vercel.app/og.png">
+<link rel="stylesheet" href="assets/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","name":"Nettoyeur de reposts TikTok","alternateName":"TikTok Repost Cleaner","url":"https://tiktok-repost-cleaner-rho.vercel.app/","applicationCategory":"UtilitiesApplication","operatingSystem":"Navigateur web (Chrome, Edge, Firefox, Safari)","inLanguage":["fr","en"],"isAccessibleForFree":true,"license":"https://opensource.org/licenses/MIT","codeRepository":"https://github.com/MLaminekane/tiktok-repost-cleaner","description":"Script gratuit et open source qui supprime automatiquement toutes les republications (reposts) d'un compte TikTok depuis le navigateur.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}},
+{"@type":"HowTo","name":"Supprimer tous ses reposts TikTok en une fois","totalTime":"PT2M","step":[
+{"@type":"HowToStep","name":"Ouvre TikTok sur ordinateur","text":"Connecte-toi à tiktok.com avec Chrome, Edge ou Firefox."},
+{"@type":"HowToStep","name":"Ouvre l'onglet Republications","text":"Va sur ton profil, onglet Republications, et ouvre la première publication."},
+{"@type":"HowToStep","name":"Colle le script","text":"Ouvre la console avec F12, colle le script et appuie sur Entrée, ou clique sur le favori."},
+{"@type":"HowToStep","name":"Démarre","text":"Choisis la vitesse et clique sur Démarrer dans le panneau en haut à droite."}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Peut-on supprimer tous ses reposts TikTok d'un coup ?","acceptedAnswer":{"@type":"Answer","text":"TikTok ne propose pas de bouton pour tout supprimer. Ce script retire les republications une par une à ta place, automatiquement, jusqu'à la dernière."}},
+{"@type":"Question","name":"Est-ce que c'est sûr ?","acceptedAnswer":{"@type":"Answer","text":"Le script ne fait aucune requête réseau, ne lit ni mot de passe ni identifiant de connexion et n'envoie rien. Il clique seulement sur les boutons de la page. Le code est court, commenté et public sur GitHub."}},
+{"@type":"Question","name":"Est-ce que ça marche sur téléphone ?","acceptedAnswer":{"@type":"Answer","text":"Pas dans l'application TikTok. Dans Safari ou Chrome sur mobile, en mode « site pour ordinateur », le favori peut fonctionner, mais ce mode est expérimental. L'ordinateur reste la méthode fiable."}},
+{"@type":"Question","name":"Combien de temps ça prend ?","acceptedAnswer":{"@type":"Answer","text":"En vitesse Rapide, compte environ une à deux secondes par repost, plus le temps de chargement de chaque publication."}}]}
+]}
+</script>
 </head>
 <body>
-<header class="top"><div class="wrap">
-<h1>Supprimer tous tes reposts TikTok d'un coup</h1>
-<p>TikTok ne permet de retirer les republications qu'une par une. Cet outil le fait pour toi, vidéo après vidéo, directement dans ton navigateur, sur ordinateur.</p>
-</div></header>
+<header class="wrap nav">
+  <a class="brand" href="./" aria-label="Accueil, Nettoyeur de reposts TikTok">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#00a86b"/><path d="M18 26a10 10 0 0 1 10-10h16l-5-5M46 38a10 10 0 0 1-10 10H20l5 5" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 50 50 14" stroke="#ffd6e0" stroke-width="6" stroke-linecap="round"/></svg>
+    Nettoyeur de reposts
+  </a>
+  <a class="l" href="#comment">Comment ça marche</a>
+  <a class="l" href="#mobile">Sur mobile</a>
+  <a class="l" href="#securite">Sécurité</a>
+  <a class="l" href="#faq">FAQ</a>
+  <a class="l" href="https://github.com/MLaminekane/tiktok-repost-cleaner">GitHub</a>
+  <a class="l lang" href="en/" hreflang="en" lang="en">English</a>
+</header>
 
-<section class="box">
-<div class="tool">
-<h2>L'outil</h2>
-<p>Copie le script, puis colle-le dans la console de la page TikTok (étapes juste en dessous). Un panneau avec un bouton « Démarrer » s'affichera.</p>
-<div class="btns">
-<button class="b1" id="copy">Copier le script</button>
-<button class="b2" id="copybm">Copier le favori</button>
-</div>
-<div class="ok" id="msg" role="status" aria-live="polite"></div>
-<div class="bmrow">
-<p><strong>Option favori (sans console) :</strong> glisse ce bouton dans ta barre de favoris, puis clique dessus quand tu es sur TikTok.</p>
-<a class="bm" id="bm" href="#">Nettoyer reposts</a>
-<p style="margin-top:10px">Si le glisser ne marche pas : « Copier le favori », crée un nouveau favori et colle le texte dans le champ URL.</p>
-</div>
-</div>
-<div class="pic"><div class="fig"><svg id="art" viewBox="0 0 400 300" role="img" aria-label="Fenêtre de navigateur où la grille des republications se vide pendant qu'un compteur augmente"></svg></div></div>
+<main>
+<section class="hero">
+  <div class="pitch" data-msgbox>
+    <h1>Supprimer tous ses reposts TikTok en une fois</h1>
+    <p class="lead">TikTok ne laisse retirer les republications qu'une par une. Ce script le fait à ta place, publication après publication, directement dans ton navigateur.</p>
+    <div class="btns">
+      <button class="btn dark" type="button" data-copy="script">Copier le script</button>
+      <button class="btn" type="button" data-copy="bookmark">Copier le favori</button>
+    </div>
+    <div class="msg" role="status" aria-live="polite"></div>
+    <ul class="trust">
+      <li>Gratuit et open source</li>
+      <li>Aucune donnée envoyée</li>
+      <li>Vidéos et posts photo</li>
+      <li>Français et anglais</li>
+    </ul>
+    <div class="bmline">
+      <p><strong>Sans console :</strong> glisse ce bouton dans ta barre de favoris, puis clique dessus quand tu es sur TikTok.</p>
+      <a class="btn bm" href="#">Nettoyer reposts</a>
+    </div>
+  </div>
+  <div class="pic"><div class="fig"><svg id="art" viewBox="0 0 400 300" role="img" aria-label="Fenêtre de navigateur où la grille des republications se vide pendant qu'un compteur de suppressions augmente"></svg></div></div>
 </section>
 
-<section class="steps">
-<div class="step"><div class="n">1</div><h3>Ouvre TikTok sur ordi</h3><p>Sur Chrome, Edge ou Firefox, connecte-toi à tiktok.com. Ça ne marche pas sur téléphone.</p></div>
-<div class="step"><div class="n">2</div><h3>Onglet Republications</h3><p>Va sur ton profil, onglet <strong>Republications</strong>, et clique sur la <strong>première vidéo</strong> pour l'ouvrir en grand.</p></div>
-<div class="step"><div class="n">3</div><h3>Colle le script</h3><p>Ouvre la console avec <kbd>F12</kbd> (Mac : <kbd>Cmd</kbd> <kbd>Option</kbd> <kbd>J</kbd>), onglet Console, colle, <kbd>Entrée</kbd>. Ou clique ton favori.</p></div>
-<div class="step"><div class="n">4</div><h3>Démarrer</h3><p>Clique <strong>Démarrer</strong> dans le panneau noir en haut à droite. Laisse l'onglet ouvert jusqu'à « Fini ».</p></div>
+<section class="steps" id="comment" aria-label="Comment ça marche">
+  <div class="step"><div class="n">1</div><h3>Ouvre TikTok sur ordi</h3><p>Connecte-toi à tiktok.com avec Chrome, Edge ou Firefox.</p></div>
+  <div class="step"><div class="n">2</div><h3>Onglet Republications</h3><p>Va sur ton profil, onglet <strong>Republications</strong>, et ouvre la <strong>première</strong> publication.</p></div>
+  <div class="step"><div class="n">3</div><h3>Colle le script</h3><p>Ouvre la console avec <kbd>F12</kbd> (Mac : <kbd>Cmd</kbd> <kbd>Option</kbd> <kbd>J</kbd>), colle, <kbd>Entrée</kbd>. Ou clique ton favori.</p></div>
+  <div class="step"><div class="n">4</div><h3>Démarrer</h3><p>Choisis la vitesse et clique <strong>Démarrer</strong> dans le panneau en haut à droite. Le même bouton sert à arrêter.</p></div>
 </section>
 
-<section class="wrap two">
-<div>
-<h2>Bon à savoir</h2>
-<details open><summary>Chrome refuse de coller dans la console</summary><p>C'est une protection normale. Tape <code>allow pasting</code> dans la console, appuie sur Entrée, puis colle à nouveau.</p></details>
-<details><summary>Le compteur « Échecs » augmente</summary><p>Le script vérifie après chaque suppression que la mention « Vous avez republié » a bien disparu. Si ce n'est pas le cas, il réessaie plus lentement, puis baisse la vitesse tout seul. Si les échecs continuent, TikTok bloque temporairement : attends une quinzaine de minutes et relance en vitesse Normale.</p></details>
-<details><summary>Le script s'est arrêté avant la fin</summary><p>Recharge la page, rouvre la première vidéo de l'onglet Republications et relance. Il reprend là où il en était, puisque les reposts déjà retirés ont disparu.</p></details>
-<details><summary>Quelle vitesse choisir ?</summary><p><strong>Rapide</strong> (par défaut) est le bon compromis. <strong>Turbo</strong> va plus vite mais TikTok peut recharger la page s'il reçoit trop de demandes : dans ce cas, relance le script, il passe tout seul en Rapide. <strong>Normale</strong> sert si les échecs s'accumulent.</p></details>
-</div>
-<div class="warn">
-<h3>Ce que fait le script, et ce qu'il ne fait pas</h3>
-<p>Il clique seulement sur les boutons de la page à ta place, dans ton propre navigateur. Il ne demande pas ton mot de passe et n'envoie rien à personne. Tout le code est lisible ci-dessous.</p>
-<p>Règle d'or : ne colle jamais dans la console un script venant de quelqu'un que tu ne connais pas.</p>
-<p style="margin:0">Outil indépendant, sans lien avec TikTok.</p>
-</div>
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <h2>Ce que fait le script, pour chaque repost</h2>
+      <ol>
+        <li>Il survole la mention « Vous avez republié ».</li>
+        <li>Il clique sur <strong>Republié</strong> dans la petite fenêtre.</li>
+        <li>Il clique sur <strong>Supprimer la republication</strong>.</li>
+        <li>Il vérifie que la mention a disparu, sinon il réessaie plus lentement.</li>
+        <li>Il passe à la publication suivante, vidéo ou photo.</li>
+      </ol>
+      <p class="note">Le panneau affiche en direct les reposts supprimés, ignorés et les échecs. Si TikTok recharge la page, relance le script : il reprend en vitesse plus lente.</p>
+    </div>
+    <div class="card">
+      <h3>Choisir la vitesse</h3>
+      <table>
+        <thead><tr><th>Vitesse</th><th>Quand l'utiliser</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Rapide</strong></td><td>Par défaut, le bon compromis.</td></tr>
+          <tr><td>Turbo</td><td>Le plus vite, mais TikTok peut recharger la page.</td></tr>
+          <tr><td>Normale</td><td>Si les échecs s'accumulent.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 </section>
 
-<section class="wrap code">
-<details><summary>Voir le code du script</summary><pre id="src"></pre></details>
-<foot>Fonctionne avec l'interface de TikTok en français, en anglais et dans plusieurs autres langues.</foot>
+<section class="band pink" id="mobile">
+  <div class="wrap">
+    <h2>Sur téléphone <span class="tag">expérimental</span></h2>
+    <p>L'application TikTok ne peut pas lancer de script. Dans le navigateur du téléphone, en mode « site pour ordinateur », le favori peut fonctionner. Ce mode n'a pas été testé sur tous les téléphones : l'ordinateur reste la méthode fiable.</p>
+    <div class="two">
+      <div class="card" data-msgbox>
+        <h3>iPhone, avec Safari</h3>
+        <ol>
+          <li>Touche <button class="btn" type="button" data-copy="bookmark">Copier le favori</button></li>
+          <li>Ajoute cette page aux favoris, puis modifie ce favori : nomme-le « Nettoyer reposts » et colle le texte copié à la place de l'adresse.</li>
+          <li>Ouvre tiktok.com dans Safari, touche <strong>aA</strong> puis <strong>Demander le site pour ordinateur</strong>, et connecte-toi.</li>
+          <li>Profil, onglet Republications, ouvre la première publication.</li>
+          <li>Ouvre tes favoris et touche « Nettoyer reposts ».</li>
+        </ol>
+        <div class="msg" role="status" aria-live="polite"></div>
+      </div>
+      <div class="card" data-msgbox>
+        <h3>Android, avec Chrome</h3>
+        <ol>
+          <li>Touche <button class="btn" type="button" data-copy="bookmark">Copier le favori</button></li>
+          <li>Ajoute cette page aux favoris (étoile), puis modifie-le : nom « Nettoyer reposts », et colle le texte copié dans l'adresse.</li>
+          <li>Ouvre tiktok.com, menu <strong>⋮</strong>, coche <strong>Version pour ordinateur</strong>, et connecte-toi.</li>
+          <li>Profil, onglet Republications, ouvre la première publication.</li>
+          <li>Dans la barre d'adresse, tape « Nettoyer reposts » et touche le favori proposé.</li>
+        </ol>
+        <div class="msg" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<script type="text/plain" id="payload">
-/* SCRIPT:START */
-/*
- * Nettoyeur de reposts TikTok - supprime toutes tes republications, une par une, automatiquement.
- * Outil independant, sans lien avec TikTok. Licence MIT.
- *
- * Mode d'emploi :
- *   1. Sur ordinateur, connecte-toi a https://www.tiktok.com (Chrome, Edge ou Firefox).
- *   2. Va sur ton profil, onglet "Republications" (Reposts), et ouvre la PREMIERE publication.
- *   3. Ouvre la console : F12 (Mac : Cmd+Option+J), onglet "Console".
- *      Si Chrome refuse de coller, tape d'abord :  allow pasting  puis Entree.
- *   4. Colle tout ce fichier, Entree. Dans le panneau en haut a droite, choisis la vitesse
- *      puis clique "Demarrer" (le meme bouton sert a arreter).
- *
- * Pour chaque publication : survol de "Vous avez republie" -> clic "Republie" ->
- * clic "Supprimer la republication" -> verification -> publication suivante.
- *
- * Securite : ce script n'envoie aucune donnee, ne fait aucune requete reseau, ne lit ni
- * mot de passe ni identifiant de connexion, et ne stocke rien hormis un drapeau de session (sessionStorage,
- * efface a la fermeture de l'onglet). Il ne fait que cliquer sur des boutons de la page.
- */
-(() => {
-  if (window.__ttRepostCleaner) { console.log('Deja charge.'); return; }
-  window.__ttRepostCleaner = true;
+<section class="band" id="securite">
+  <div class="wrap two">
+    <div>
+      <h2>Sûr, et tu peux le vérifier</h2>
+      <p>Le script ne fait <strong>aucune requête réseau</strong>, ne lit <strong>ni mot de passe ni identifiant de connexion</strong> et n'envoie rien à personne. Il ne stocke qu'un drapeau de session, effacé quand tu fermes l'onglet. Il se contente de cliquer sur les boutons de la page, comme tu le ferais.</p>
+      <p>Ce site non plus ne charge rien d'extérieur : pas de publicité, pas de mesure d'audience.</p>
+      <p><strong>Règle d'or :</strong> ne colle jamais dans la console un script que tu n'as pas lu, ni une copie publiée ailleurs. Utilise uniquement le code de ce site ou du <a href="https://github.com/MLaminekane/tiktok-repost-cleaner">dépôt GitHub</a>.</p>
+    </div>
+    <div class="card">
+      <h3>Vérifie toi-même</h3>
+      <p class="note">Cette commande, lancée dans le dépôt, ne doit rien trouver :</p>
+      <pre>grep -nE "fetch|XMLHttpRequest|WebSocket|sendBeacon|cookie|localStorage|eval\(|new Function|import\(" src/supprimer-reposts.js</pre>
+      <details><summary>Voir le code complet du script</summary><pre data-src></pre></details>
+    </div>
+  </div>
+</section>
 
-  const CFG = {
-    pauseAction: 300,      // ms entre deux clics (modifie par le choix de vitesse)
-    pauseVideo: 400,       // ms apres changement de video
-    pauseLongue: 20000,    // pause toutes les N suppressions
-    pauseToutesLes: 60,
-    maxEchecsSuite: 6,     // arret si N videos de suite sans repost trouve
-  };
+<section class="band" id="faq">
+  <div class="wrap">
+    <h2>Questions fréquentes</h2>
+    <details open><summary>Peut-on supprimer tous ses reposts TikTok d'un coup ?</summary><p>TikTok ne propose pas de bouton pour tout supprimer. Ce script retire les republications une par une à ta place, automatiquement, jusqu'à la dernière.</p></details>
+    <details><summary>Est-ce que c'est sûr ?</summary><p>Le script ne fait aucune requête réseau, ne lit ni mot de passe ni identifiant de connexion et n'envoie rien. Il clique seulement sur les boutons de la page. Le code est court, commenté et public sur GitHub.</p></details>
+    <details><summary>Est-ce que ça marche sur téléphone ?</summary><p>Pas dans l'application TikTok. Dans Safari ou Chrome sur mobile, en mode « site pour ordinateur », le favori peut fonctionner, mais ce mode est expérimental. L'ordinateur reste la méthode fiable.</p></details>
+    <details><summary>Combien de temps ça prend ?</summary><p>En vitesse Rapide, compte environ une à deux secondes par repost, plus le temps de chargement de chaque publication.</p></details>
+    <details><summary>Chrome refuse de coller dans la console</summary><p>C'est une protection normale. Tape <code>allow pasting</code> dans la console, appuie sur Entrée, puis colle à nouveau.</p></details>
+    <details><summary>Le compteur « Échecs » augmente</summary><p>Le script vérifie chaque suppression. Si elle ne passe pas, il réessaie plus lentement, puis baisse la vitesse tout seul. Si les échecs continuent, TikTok bloque temporairement : attends un quart d'heure et relance en vitesse Normale.</p></details>
+    <details><summary>Le script ne trouve plus les boutons</summary><p>TikTok change régulièrement son site. Ouvre une <a href="https://github.com/MLaminekane/tiktok-repost-cleaner/issues">issue sur GitHub</a> avec une capture de la mention « Vous avez republié » et de la fenêtre qui s'ouvre au survol, sans informations personnelles.</p></details>
+  </div>
+</section>
+</main>
 
-  // Textes possibles (FR + EN + quelques autres) du bouton qui ANNULE un repost
-  const RE_REMOVE = /(remove repost|undo repost|delete repost|(supprimer|annuler|retirer|enlever|effacer) (la |le |ce |cette |ma |mon )?(republication|repost|partage)|ne plus republier|eliminar (el |la )?(repost|republicaci)|quitar repost|repost entfernen|rimuovi repost)/i;
-
-  const sleep = (ms) => new Promise(r => setTimeout(r, ms + Math.random() * ms * 0.3));
-  // Attend qu'une condition soit vraie (verifie toutes les 80 ms) au lieu d'une pause fixe
-  async function waitFor(fn, timeout) {
-    const end = Date.now() + timeout;
-    for (;;) { const v = fn(); if (v) return v; if (Date.now() > end) return null; await new Promise(r => setTimeout(r, 80)); }
-  }
-  // Vitesses : pauses (ms) entre les actions et pause anti-blocage
-  const SPEEDS = {
-    normal: { pauseAction: 700, pauseVideo: 800, pauseLongue: 30000, pauseToutesLes: 40 },
-    rapide: { pauseAction: 300, pauseVideo: 400, pauseLongue: 20000, pauseToutesLes: 60 },
-    turbo:  { pauseAction: 200, pauseVideo: 250, pauseLongue: 12000, pauseToutesLes: 50 },
-  };
-  let running = false, removed = 0, skipped = 0, failed = 0;
-
-  // ---------- Panneau ----------
-  const box = document.createElement('div');
-  box.style.cssText = 'position:fixed;top:12px;right:12px;z-index:2147483647;background:#111;color:#fff;font:13px/1.4 system-ui,sans-serif;padding:12px 14px;border-radius:10px;box-shadow:0 4px 20px #0008;width:260px';
-  box.innerHTML = `
-    <div style="font-weight:600;margin-bottom:6px">Suppression des reposts</div>
-    <div>Supprimés : <b id="ttc-n">0</b> · Ignorés : <b id="ttc-s">0</b> · Échecs : <b id="ttc-f">0</b></div>
-    <div id="ttc-log" style="opacity:.75;margin:6px 0;min-height:34px;font-size:12px">Ouvre la 1re vidéo de l'onglet Republications, puis Démarrer.</div>
-    <label style="display:block;margin-bottom:8px">Vitesse :
-      <select id="ttc-speed" style="background:#222;color:#fff;border:1px solid #555;border-radius:5px;padding:3px">
-        <option value="normal">Normale (prudent)</option><option value="rapide" selected>Rapide</option><option value="turbo">Turbo (risque de blocage)</option>
-      </select></label>
-    <button id="ttc-go" style="background:#fe2c55;color:#fff;border:0;border-radius:6px;padding:6px 12px;cursor:pointer;min-width:96px">Démarrer</button>`;
-  document.body.appendChild(box);
-  const $ = (id) => box.querySelector(id);
-  const log = (m) => { $('#ttc-log').textContent = m; console.log('[reposts]', m); };
-  // Seul stockage : un drapeau de session (efface a la fermeture de l'onglet) pour savoir si la page s'est rechargee
-  const store = { sget: (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
-                  sset: (k, v) => { try { v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) {} } };
-  const upd = () => { $('#ttc-n').textContent = removed; $('#ttc-s').textContent = skipped; $('#ttc-f').textContent = failed; };
-
-  // ---------- Utilitaires DOM ----------
-  const visible = (el) => {
-    if (!el || box.contains(el)) return false;
-    const r = el.getBoundingClientRect();
-    return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden';
-  };
-  const label = (el) => [el.getAttribute('aria-label'), el.getAttribute('title'), el.getAttribute('data-e2e'), el.innerText]
-    .filter(Boolean).join(' ').trim();
-  const clickables = () => [...document.querySelectorAll('button,[role="button"],[role="menuitem"],a,div[tabindex],[data-e2e]')].filter(visible);
-
-  // Pendant nos clics, empeche tout lien <a> de changer de page (le bouton est dans un lien vers le profil)
-  let guard = false;
-  window.addEventListener('click', (e) => {
-    if (guard && e.target.closest && e.target.closest('a[href]')) e.preventDefault();
-  }, true);
-  function realClick(el) {
-    if (el.tagName === 'A') { console.log('[reposts] clic sur un lien refusé'); return; }
-    guard = true; setTimeout(() => { guard = false; }, 50);
-    for (const t of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click']) {
-      const r = el.getBoundingClientRect();
-      const o = { bubbles: true, cancelable: true, view: window, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, button: 0, buttons: t.endsWith('down') ? 1 : 0, pointerType: 'mouse', isPrimary: true, pointerId: 1 };
-      el.dispatchEvent(t.startsWith('pointer') ? new PointerEvent(t, o) : new MouseEvent(t, o));
-    }
-  }
-
-  // Element cliquable le plus proche d'un element texte
-  const clickTarget = (el) => {
-    const b = el.closest('button,[role="button"],[role="menuitem"]');
-    return (b && (b.innerText || '').trim().length < 60) ? b : el;
-  };
-  const desc = (el) => '<' + el.tagName.toLowerCase() + '> "' + ((el.innerText || el.getAttribute('aria-label') || '').trim().slice(0, 40)) + '"';
-
-  // Cherche "annuler le repost" : boutons + n'importe quel texte visible
-  function findRemoveButton() {
-    // 1) le texte lui-meme (element le plus precis, pas le cadre autour)
-    const el = findByText(RE_REMOVE, 60);
-    if (el) return clickTarget(el);
-    // 2) bouton icone avec aria-label / title
-    for (const a of document.querySelectorAll('[aria-label],[title]')) {
-      const l = (a.getAttribute('aria-label') || a.getAttribute('title') || '');
-      if (l.length < 60 && RE_REMOVE.test(l) && visible(a)) return clickTarget(a);
-    }
-    return null;
-  }
-
-  function hover(el) {
-    for (const t of ['pointerover', 'pointerenter', 'mouseover', 'mouseenter', 'pointermove', 'mousemove'])
-      el.dispatchEvent(new MouseEvent(t, { bubbles: t.indexOf('enter') < 0, cancelable: true, view: window }));
-  }
-
-  function closeMenus() {
-    // on "sort" la souris des menus (pas de touche Echap simulee : elle fait planter TikTok)
-    const v = document.querySelector('video');
-    if (v) hover(v);
-  }
-
-  function videoId() {
-    const m = location.href.match(/\/(?:video|photo)\/(\d+)/);
-    return m ? m[1] : location.href;
-  }
-
-  // Bouton "publication suivante" : la fleche du bas, a droite de la video.
-  // On evite les fleches du carrousel des posts photo (elles sont sur l'image, plus a gauche).
-  function nextButtons() {
-    const sel = ['[data-e2e="arrow-right"]', '[data-e2e*="arrow-down" i]', '[data-e2e*="arrow" i]',
-                 'button[aria-label*="next video" i]', 'button[aria-label*="vidéo suivante" i]',
-                 'button[aria-label*="next" i]', 'button[aria-label*="suivant" i]'];
-    const out = [];
-    for (const s of sel) for (const e of document.querySelectorAll(s)) {
-      const b = e.closest('button,[role="button"]') || e;
-      if (visible(b) && !out.includes(b) && !/up|haut|prev|précéd|left|gauche/i.test((b.getAttribute('aria-label') || '') + ' ' + (b.getAttribute('data-e2e') || ''))) out.push(b);
-    }
-    const c = (b) => b.getBoundingClientRect();
-    // le plus a droite, puis le plus bas
-    return out.sort((a, b) => (Math.round(c(b).left / 20) - Math.round(c(a).left / 20)) || (c(b).top - c(a).top));
-  }
-
-  async function nextVideo() {
-    const before = videoId();
-    for (const btn of nextButtons().slice(0, 3)) {
-      realClick(btn);
-      if (await waitFor(() => videoId() !== before, 2500)) return true;
-    }
-    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', code: 'ArrowDown', keyCode: 40, which: 40, bubbles: true }));
-    return !!(await waitFor(() => videoId() !== before, 3000));
-  }
-
-  // Trouve l'element visible le plus petit dont le texte correspond
-  function findByText(re, maxLen = 40, root = document.body) {
-    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    let n, best = null;
-    while ((n = w.nextNode())) {
-      const x = n.nodeValue.trim();
-      if (x && x.length <= maxLen && re.test(x) && visible(n.parentElement)) { best = n.parentElement; break; }
-    }
-    return best;
-  }
-
-  // Pastille "You reposted" / "2 reposted" / "Vous avez republié"
-  const RE_PILL = /^(you reposted|\d+[\d.,kKmM]*\s*reposted|reposted by|(vous avez|tu as|vous aviez) (republi|repost|partag)|(\d+[\d.,kKmM]*|une|un)\s*(personnes?\s*|utilisateurs?\s*)?(ont |a )?(republi|repost)|(republi|repost)(é|e)e?s?\s*(par|\d)|\d+[\d.,kKmM]*\s*(republications?|reposts?))/i;
-  // Bouton de la fenetre au survol : "Reposted" / "Republié"
-  const RE_BTN = /^(reposted|republi(é|e)e?s?|repost(é|e)e?s?|republication|reposteado|repostato)$/i;
-
-  async function hoverChain(el) {
-    // survole l'element et ses parents proches (TikTok ecoute parfois sur le conteneur)
-    let e = el;
-    for (let i = 0; i < 4 && e; i++, e = e.parentElement) hover(e);
-  }
-
-  // Tente de retirer le repost de la video courante
-  const findRb = () => { const e = findByText(RE_BTN, 30); return e ? clickTarget(e) : null; };
-
-  // Une tentative : survol pastille -> "Reposted/Republié" -> "Remove repost/Supprimer…"
-  // Renvoie 'ok' (verifie), 'absent' (pas de repost a toi), ou 'echec'
-  async function attempt(slow) {
-    const pa = slow ? Math.max(800, CFG.pauseAction * 3) : CFG.pauseAction;
-    const pill = findByText(RE_PILL, 60);
-    if (!pill) return 'absent';
-    const before = (pill.innerText || '').trim();
-    console.log('[reposts] mention trouvée :', desc(pill));
-    await hoverChain(pill);
-    let rb = await waitFor(findRb, 1500);
-    if (!rb) { hover(pill); rb = await waitFor(findRb, 1500); }
-    if (!rb) { console.log('[reposts] pas de bouton "Republié" à ton nom dans la fenêtre'); closeMenus(); return 'absent'; }
-    console.log('[reposts] clic sur', desc(rb));
-    const target = clickTarget(rb);
-    hover(target);
-    let rm = await waitFor(findRemoveButton, 200);
-    if (!rm) { await sleep(pa); realClick(target); rm = await waitFor(findRemoveButton, 2500); }
-    if (!rm) { closeMenus(); log('Bouton "Supprimer la republication" introuvable'); return 'echec'; }
-    await sleep(Math.min(pa, 300));
-    console.log('[reposts] clic sur', desc(rm));
-    hover(rm);
-    realClick(rm);
-    await sleep(Math.max(150, pa));
-    const confirm = clickables().find(e => /^(remove|supprimer|retirer|confirm|confirmer|ok|oui|yes)$/i.test((e.innerText || '').trim()));
-    if (confirm) { realClick(confirm); await sleep(pa); }
-    closeMenus();
-    // Verification : la pastille disparait ou change (ex. "2 republiés" -> "1"), sinon plus de bouton "Republié"
-    const changed = await waitFor(() => { const p = findByText(RE_PILL, 60); return !p || (p.innerText || '').trim() !== before; }, 3000);
-    if (changed) return 'ok';
-    const p2 = findByText(RE_PILL, 60);
-    if (p2) { await hoverChain(p2); const still = await waitFor(() => findRb() || findRemoveButton(), 1200); closeMenus(); if (!still) return 'ok'; }
-    return 'echec';
-  }
-
-  // Ralentit automatiquement si TikTok n'enregistre pas les suppressions
-  function slowDown() {
-    const order = ['turbo', 'rapide', 'normal'];
-    const sel = $('#ttc-speed'); const i = order.indexOf(sel.value);
-    if (i < order.length - 1) { sel.value = order[i + 1]; Object.assign(CFG, SPEEDS[sel.value]); log('TikTok ne suit pas : passage en vitesse ' + sel.value); }
-  }
-
-  async function unrepostCurrent() {
-    let r = await attempt(false);
-    if (r === 'echec') { log('Non confirmé, nouvel essai plus lent…'); await sleep(1500); r = await attempt(true); if (r !== 'ok') { r = 'echec'; slowDown(); } }
-    return r;
-  }
-
-  async function run() {
-    if (!/\/(video|photo)\//.test(location.href) && !document.querySelector('video')) {
-      log("Ouvre d'abord une vidéo de l'onglet Republications."); running = false; setBtn('idle'); return;
-    }
-    let echecs = 0;
-    while (running) {
-      const id = videoId();
-      log(`Vidéo ${id}…`);
-      await sleep(CFG.pauseVideo);
-      // attend que la video soit affichee (pastille "You reposted" ou autre contenu) - max 2,5 s
-      await waitFor(() => findByText(RE_PILL, 50), 2500);
-      if (!running) break;
-      const res = await unrepostCurrent();
-      if (!/\/(video|photo)\//.test(location.href)) { log("La vidéo s'est fermée : rouvre la 1re vidéo de l'onglet Republications et relance."); break; }
-      if (res === 'echec') { failed++; echecs = 0; log(`Échec (${id}) : le repost est toujours là`); }
-      else if (res === 'ok') {
-        removed++; echecs = 0; log(`Repost supprimé (${id})`);
-        if (removed % CFG.pauseToutesLes === 0) { log(`Pause anti-blocage ${Math.round(CFG.pauseLongue/1000)} s…`); await sleep(CFG.pauseLongue); }
-      } else {
-        skipped++; echecs++; log(`Pas de repost à toi sur cette vidéo (${id})`);
-        if (echecs >= CFG.maxEchecsSuite) { log(`Arrêt : ${echecs} vidéos de suite sans repost. Terminé ?`); break; }
-      }
-      upd();
-      if (!running) break;
-      const moved = await nextVideo();
-      if (!moved) { log('Plus de vidéo suivante : terminé (ou recharge la page et relance).'); break; }
-    }
-    running = false; upd(); store.sset('ttc-running', null); setBtn('idle');
-    log(`Fini. ${removed} repost(s) supprimé(s). Recharge la page pour vérifier.`);
-  }
-
-  const applySpeed = () => Object.assign(CFG, SPEEDS[$('#ttc-speed').value]);
-  $('#ttc-speed').onchange = applySpeed;
-  // Un seul bouton : Démarrer <-> Arrêter
-  let busy = false;
-  function setBtn(state) {
-    const b = $('#ttc-go');
-    const look = { idle: ['Démarrer', '#fe2c55', false], run: ['Arrêter', '#444', false], stopping: ['Arrêt…', '#444', true] }[state];
-    b.textContent = look[0]; b.style.background = look[1]; b.disabled = look[2]; b.style.opacity = look[2] ? '.6' : '1';
-    busy = state !== 'idle';
-  }
-  $('#ttc-go').onclick = () => {
-    if (!busy) { applySpeed(); store.sset('ttc-running', $('#ttc-speed').value); running = true; setBtn('run'); run(); }
-    else if (running) { running = false; setBtn('stopping'); log('Arrêt demandé…'); }
-  };
-  upd();
-  // La page s'est rechargee pendant un nettoyage ? -> on propose une vitesse plus lente
-  const was = store.sget('ttc-running');
-  store.sset('ttc-running', null);
-  const slower = { turbo: 'rapide', rapide: 'normal', normal: 'normal' };
-  if (was && slower[was]) {
-    $('#ttc-speed').value = slower[was];
-    log(`La page s'est rechargée en vitesse ${was} : vitesse passée en ${slower[was]}. Rouvre le 1er repost, puis Démarrer.`);
-  } else {
-    log("Prêt. Ouvre la 1re vidéo de l'onglet Republications, puis Démarrer.");
-  }
-})();
-
-/* SCRIPT:END */
-</script>
-<script>
-{
-const code = document.getElementById('payload').textContent.replace(/\/\* SCRIPT:(START|END) \*\/\n?/g, '').trim();
-const bmCode = 'javascript:' + encodeURIComponent(code.replace(/\/\*[\s\S]*?\*\//, '').trim());
-document.getElementById('src').textContent = code;
-const bm = document.getElementById('bm');
-bm.setAttribute('href', bmCode);
-bm.addEventListener('click', e => { e.preventDefault(); say("Glisse ce bouton dans ta barre de favoris, ne clique pas dessus ici."); });
-const msg = document.getElementById('msg');
-function say(t){ msg.textContent = t; msg.classList.remove('tick'); void msg.offsetWidth; msg.classList.add('tick'); }
-async function copy(text, ok){
-  try { await navigator.clipboard.writeText(text); say(ok); }
-  catch(e){
-    const ta = document.createElement('textarea'); ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
-    document.body.appendChild(ta); ta.select();
-    let done = false; try { done = document.execCommand('copy'); } catch(_){}
-    ta.remove();
-    say(done ? ok : "Copie bloquée : ouvre « Voir le code du script » en bas et copie-le à la main.");
-  }
-}
-document.getElementById('copy').addEventListener('click', () => copy(code, 'Script copié. Colle-le dans la console de TikTok.'));
-document.getElementById('copybm').addEventListener('click', () => copy(bmCode, 'Favori copié. Colle-le comme URL d\'un nouveau favori.'));
-
-// Illustration : fenêtre de navigateur, grille de reposts qui se vide
-const s = document.getElementById('art');
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const cols = 3, rows = 2, cw = 62, ch = 74, gx = 12, x0 = 34, y0 = 104;
-let cells = '';
-for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-  const x = x0 + c*(cw+gx), y = y0 + r*(ch+gx), i = r*cols + c;
-  cells += `<g class="c" data-i="${i}"><rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="6" fill="#0b0b0b" opacity=".88"/>
-  <rect x="${x}" y="${y+ch-22}" width="${cw}" height="22" rx="6" fill="#00a86b" opacity=".35"/>
-  <path d="M${x+cw/2-7} ${y+ch/2-14} l18 11 -18 11z" fill="#fff" opacity=".9"/>
-  <path d="M${x+8} ${y+ch-9} h12 m-4 -4 l4 4 -4 4" stroke="#fff" stroke-width="2" fill="none"/></g>`;
-}
-s.innerHTML = `
-<ellipse cx="200" cy="288" rx="170" ry="8" fill="#0b0b0b" opacity=".12"/>
-<rect x="14" y="20" width="372" height="262" rx="14" fill="#fff" stroke="#0b0b0b" stroke-width="2.5"/>
-<path d="M14 34a14 14 0 0 1 14-14h344a14 14 0 0 1 14 14v18H14z" fill="#0b0b0b"/>
-<circle cx="32" cy="37" r="4.5" fill="#ff6b6b"/><circle cx="46" cy="37" r="4.5" fill="#ffd166"/><circle cx="60" cy="37" r="4.5" fill="#00a86b"/>
-<rect x="80" y="30" width="190" height="14" rx="7" fill="#2a2a2a"/>
-<circle cx="52" cy="76" r="14" fill="#ffd6e0" stroke="#0b0b0b" stroke-width="2"/>
-<rect x="74" y="68" width="70" height="8" rx="4" fill="#0b0b0b"/><rect x="74" y="81" width="46" height="6" rx="3" fill="#bbb"/>
-<rect x="34" y="94" width="56" height="3" fill="#0b0b0b"/>
-${cells}
-<g transform="translate(262 104)">
-<rect x="0" y="0" width="108" height="72" rx="9" fill="#0b0b0b"/>
-<rect x="0" y="0" width="108" height="72" rx="9" fill="none" stroke="#00a86b" stroke-width="2"/>
-<text x="12" y="22" fill="#fff" font-size="11" font-weight="700" font-family="system-ui,sans-serif">Supprimés</text>
-<text id="cnt" x="12" y="54" fill="#5fe0ad" font-size="30" font-weight="800" font-family="system-ui,sans-serif">0</text>
-<rect x="64" y="40" width="34" height="18" rx="5" fill="#00a86b"/>
-<path d="M75 44 l8 5 -8 5z" fill="#fff"/>
-</g>`;
-const cs = [...s.querySelectorAll('.c')], cnt = s.querySelector('#cnt');
-let n = 0, total = 0;
-function step(){
-  if (n < cs.length) { cs[n].style.transition = 'opacity .5s'; cs[n].style.opacity = '.08'; n++; total++; cnt.textContent = total; }
-  else { cs.forEach(c => c.style.opacity = '1'); n = 0; }
-}
-if (reduce) { for (let i = 0; i < 5; i++) step(); }
-else { setInterval(step, 900); }
-}
-</script>
+<footer class="wrap foot">
+  <span>Outil indépendant, sans lien avec TikTok.</span>
+  <a href="https://github.com/MLaminekane/tiktok-repost-cleaner">Code source</a>
+  <a href="https://github.com/MLaminekane/tiktok-repost-cleaner/blob/main/LICENSE">Licence MIT</a>
+  <a href="en/" hreflang="en" lang="en">English version</a>
+</footer>
+<script src="assets/payload.js"></script>
+<script src="assets/app.js"></script>
 </body>
 </html>

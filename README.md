@@ -2,6 +2,8 @@
 
 TikTok ne permet de retirer ses republications (reposts) qu'une par une. Ce petit script le fait pour toi, automatiquement, directement dans ton navigateur.
 
+**Site :** https://tiktok-repost-cleaner-rho.vercel.app/ ([English](https://tiktok-repost-cleaner-rho.vercel.app/en/)) · miroir : https://mlaminekane.github.io/tiktok-repost-cleaner/
+
 > Outil indépendant, sans lien avec TikTok ni approuvé par TikTok. 
 
 ## Utilisation
@@ -15,7 +17,11 @@ Fonctionne sur **ordinateur** (Chrome, Edge, Firefox), pas sur téléphone.
 4. Copie tout le contenu de [`src/supprimer-reposts.js`](src/supprimer-reposts.js), colle-le dans la console, Entrée.
 5. Dans le panneau en haut à droite, choisis la vitesse et clique **Démarrer** (le même bouton sert à arrêter).
 
-Tu peux aussi ouvrir [`index.html`](index.html) dans ton navigateur : la page a un bouton **Copier le script** et un **favori** à glisser dans ta barre de favoris.
+Le plus simple : va sur le [site](https://tiktok-repost-cleaner-rho.vercel.app/), clique **Copier le script**, ou glisse le **favori** dans ta barre de favoris.
+
+### Sur téléphone (expérimental)
+
+L'application TikTok ne peut pas lancer de script. Dans Safari (iPhone) ou Chrome (Android), en mode « site pour ordinateur », le favori peut fonctionner : les étapes détaillées sont sur le site, section *Sur téléphone*.
 
 ### Ce que fait le script
 
@@ -49,7 +55,15 @@ Si la page se recharge pendant le travail, recolle le script : il passe tout seu
 
 ## Développement
 
-Le script se trouve dans `src/supprimer-reposts.js`. Après une modification, recopie-le dans la page :
+```
+src/supprimer-reposts.js   le script (seul fichier a modifier)
+index.html, en/index.html  le site en francais et en anglais
+assets/                    styles, code de la page, payload.js (genere)
+tools/build.py             controle de securite + genere assets/payload.js
+vercel.json                en-tetes de securite pour Vercel
+```
+
+Après une modification du script :
 
 ```bash
 python3 tools/build.py

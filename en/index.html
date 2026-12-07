@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-copied="Script copied. Paste it into the console on TikTok." data-copiedbm="Bookmarklet copied. Paste it as the URL of a new bookmark." data-copyfail="Copy blocked: open “See the script source” below and copy it by hand." data-dragme="Drag this button to your bookmarks bar, don't click it here." data-removed="Removed">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Delete all your TikTok reposts at once (free)</title>
+<meta name="description" content="Remove every TikTok repost in one go, automatically, from your browser. Free, open source, no data sent anywhere. Works on videos and photo posts.">
+<link rel="canonical" href="https://tiktok-repost-cleaner-rho.vercel.app/en/">
+<link rel="alternate" hreflang="fr" href="https://tiktok-repost-cleaner-rho.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://tiktok-repost-cleaner-rho.vercel.app/en/">
+<link rel="alternate" hreflang="x-default" href="https://tiktok-repost-cleaner-rho.vercel.app/en/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#00a86b">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:site_name" content="TikTok Repost Cleaner">
+<meta property="og:title" content="Delete all your TikTok reposts at once">
+<meta property="og:description" content="A free, open-source script that removes every TikTok repost for you. No data sent anywhere.">
+<meta property="og:url" content="https://tiktok-repost-cleaner-rho.vercel.app/en/">
+<meta property="og:image" content="https://tiktok-repost-cleaner-rho.vercel.app/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Delete all your TikTok reposts at once">
+<meta name="twitter:description" content="Free, open-source script: removes every TikTok repost automatically.">
+<meta name="twitter:image" content="https://tiktok-repost-cleaner-rho.vercel.app/og-en.png">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","name":"TikTok Repost Cleaner","alternateName":"Nettoyeur de reposts TikTok","url":"https://tiktok-repost-cleaner-rho.vercel.app/en/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser (Chrome, Edge, Firefox, Safari)","inLanguage":["en","fr"],"isAccessibleForFree":true,"license":"https://opensource.org/licenses/MIT","codeRepository":"https://github.com/MLaminekane/tiktok-repost-cleaner","description":"Free, open-source script that automatically removes every repost from a TikTok account, right in the browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+{"@type":"HowTo","name":"How to delete all your TikTok reposts at once","totalTime":"PT2M","step":[
+{"@type":"HowToStep","name":"Open TikTok on a computer","text":"Log in to tiktok.com with Chrome, Edge or Firefox."},
+{"@type":"HowToStep","name":"Open the Reposts tab","text":"Go to your profile, Reposts tab, and open the first post."},
+{"@type":"HowToStep","name":"Paste the script","text":"Open the console with F12, paste the script and press Enter, or click the bookmarklet."},
+{"@type":"HowToStep","name":"Start","text":"Pick a speed and click Démarrer (Start) in the panel at the top right."}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Can you delete all your TikTok reposts at once?","acceptedAnswer":{"@type":"Answer","text":"TikTok has no button to remove them all. This script removes your reposts one by one for you, automatically, until the last one."}},
+{"@type":"Question","name":"Is it safe?","acceptedAnswer":{"@type":"Answer","text":"The script makes no network requests, never reads passwords or login credentials, and sends nothing. It only clicks buttons on the page. The code is short, commented and public on GitHub."}},
+{"@type":"Question","name":"Does it work on a phone?","acceptedAnswer":{"@type":"Answer","text":"Not in the TikTok app. In Safari or Chrome on mobile, using the desktop site mode, the bookmarklet may work, but this is experimental. A computer is the reliable way."}},
+{"@type":"Question","name":"How long does it take?","acceptedAnswer":{"@type":"Answer","text":"At Rapide (fast) speed, expect about one to two seconds per repost, plus the time each post takes to load."}}]}
+]}
+</script>
+</head>
+<body>
+<header class="wrap nav">
+  <a class="brand" href="./" aria-label="Home, TikTok Repost Cleaner">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#00a86b"/><path d="M18 26a10 10 0 0 1 10-10h16l-5-5M46 38a10 10 0 0 1-10 10H20l5 5" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 50 50 14" stroke="#ffd6e0" stroke-width="6" stroke-linecap="round"/></svg>
+    Repost Cleaner
+  </a>
+  <a class="l" href="#how">How it works</a>
+  <a class="l" href="#mobile">On mobile</a>
+  <a class="l" href="#security">Security</a>
+  <a class="l" href="#faq">FAQ</a>
+  <a class="l" href="https://github.com/MLaminekane/tiktok-repost-cleaner">GitHub</a>
+  <a class="l lang" href="../" hreflang="fr" lang="fr">Français</a>
+</header>
+
+<main>
+<section class="hero">
+  <div class="pitch" data-msgbox>
+    <h1>Delete all your TikTok reposts at once</h1>
+    <p class="lead">TikTok only lets you remove reposts one at a time. This script does it for you, post after post, right in your browser.</p>
+    <div class="btns">
+      <button class="btn dark" type="button" data-copy="script">Copy the script</button>
+      <button class="btn" type="button" data-copy="bookmark">Copy the bookmarklet</button>
+    </div>
+    <div class="msg" role="status" aria-live="polite"></div>
+    <ul class="trust">
+      <li>Free and open source</li>
+      <li>No data sent</li>
+      <li>Videos and photo posts</li>
+      <li>English and French TikTok</li>
+    </ul>
+    <div class="bmline">
+      <p><strong>No console:</strong> drag this button to your bookmarks bar, then click it while you're on TikTok.</p>
+      <a class="btn bm" href="#">Clean reposts</a>
+    </div>
+  </div>
+  <div class="pic"><div class="fig"><svg id="art" viewBox="0 0 400 300" role="img" aria-label="Browser window where the grid of reposts empties while a removal counter goes up"></svg></div></div>
+</section>
+
+<section class="steps" id="how" aria-label="How it works">
+  <div class="step"><div class="n">1</div><h3>Open TikTok on a computer</h3><p>Log in to tiktok.com with Chrome, Edge or Firefox.</p></div>
+  <div class="step"><div class="n">2</div><h3>Reposts tab</h3><p>Go to your profile, <strong>Reposts</strong> tab, and open the <strong>first</strong> post.</p></div>
+  <div class="step"><div class="n">3</div><h3>Paste the script</h3><p>Open the console with <kbd>F12</kbd> (Mac: <kbd>Cmd</kbd> <kbd>Option</kbd> <kbd>J</kbd>), paste, <kbd>Enter</kbd>. Or click your bookmarklet.</p></div>
+  <div class="step"><div class="n">4</div><h3>Start</h3><p>Pick a speed and click <strong>Démarrer</strong> (Start) in the panel at the top right. The same button stops it.</p></div>
+</section>
+
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <h2>What the script does, for each repost</h2>
+      <ol>
+        <li>Hovers the “You reposted” label.</li>
+        <li>Clicks <strong>Reposted</strong> in the small pop-up.</li>
+        <li>Clicks <strong>Remove repost</strong>.</li>
+        <li>Checks that the label is gone, otherwise retries more slowly.</li>
+        <li>Moves to the next post, video or photo.</li>
+      </ol>
+      <p class="note">The panel is in French and shows removed (Supprimés), skipped (Ignorés) and failed (Échecs) reposts live. If TikTok reloads the page, run the script again: it resumes at a slower speed.</p>
+    </div>
+    <div class="card">
+      <h3>Choosing a speed</h3>
+      <table>
+        <thead><tr><th>Speed</th><th>When to use it</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Rapide</strong> (fast)</td><td>Default, the right balance.</td></tr>
+          <tr><td>Turbo</td><td>Fastest, but TikTok may reload the page.</td></tr>
+          <tr><td>Normale (normal)</td><td>If failures pile up.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band pink" id="mobile">
+  <div class="wrap">
+    <h2>On a phone <span class="tag">experimental</span></h2>
+    <p>The TikTok app can't run scripts. In your phone's browser, using desktop site mode, the bookmarklet may work. It hasn't been tested on every phone: a computer is the reliable way.</p>
+    <div class="two">
+      <div class="card" data-msgbox>
+        <h3>iPhone, with Safari</h3>
+        <ol>
+          <li>Tap <button class="btn" type="button" data-copy="bookmark">Copy the bookmarklet</button></li>
+          <li>Bookmark this page, then edit that bookmark: name it “Clean reposts” and paste the copied text in place of the address.</li>
+          <li>Open tiktok.com in Safari, tap <strong>aA</strong> then <strong>Request Desktop Website</strong>, and log in.</li>
+          <li>Profile, Reposts tab, open the first post.</li>
+          <li>Open your bookmarks and tap “Clean reposts”.</li>
+        </ol>
+        <div class="msg" role="status" aria-live="polite"></div>
+      </div>
+      <div class="card" data-msgbox>
+        <h3>Android, with Chrome</h3>
+        <ol>
+          <li>Tap <button class="btn" type="button" data-copy="bookmark">Copy the bookmarklet</button></li>
+          <li>Bookmark this page (star), then edit it: name “Clean reposts”, and paste the copied text into the URL.</li>
+          <li>Open tiktok.com, menu <strong>⋮</strong>, tick <strong>Desktop site</strong>, and log in.</li>
+          <li>Profile, Reposts tab, open the first post.</li>
+          <li>In the address bar, type “Clean reposts” and tap the suggested bookmark.</li>
+        </ol>
+        <div class="msg" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="security">
+  <div class="wrap two">
+    <div>
+      <h2>Safe, and you can check it</h2>
+      <p>The script makes <strong>no network requests</strong>, never reads <strong>passwords or login credentials</strong> and sends nothing to anyone. It only stores a session flag, cleared when you close the tab. It just clicks the buttons on the page, as you would.</p>
+      <p>This site doesn't load anything external either: no ads, no analytics.</p>
+      <p><strong>Golden rule:</strong> never paste into the console a script you haven't read, or a copy posted somewhere else. Only use the code from this site or the <a href="https://github.com/MLaminekane/tiktok-repost-cleaner">GitHub repository</a>.</p>
+    </div>
+    <div class="card">
+      <h3>Check it yourself</h3>
+      <p class="note">Run in the repository, this command must find nothing:</p>
+      <pre>grep -nE "fetch|XMLHttpRequest|WebSocket|sendBeacon|cookie|localStorage|eval\(|new Function|import\(" src/supprimer-reposts.js</pre>
+      <details><summary>See the script source</summary><pre data-src></pre></details>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <h2>Frequently asked questions</h2>
+    <details open><summary>Can you delete all your TikTok reposts at once?</summary><p>TikTok has no button to remove them all. This script removes your reposts one by one for you, automatically, until the last one.</p></details>
+    <details><summary>Is it safe?</summary><p>The script makes no network requests, never reads passwords or login credentials, and sends nothing. It only clicks buttons on the page. The code is short, commented and public on GitHub.</p></details>
+    <details><summary>Does it work on a phone?</summary><p>Not in the TikTok app. In Safari or Chrome on mobile, using the desktop site mode, the bookmarklet may work, but this is experimental. A computer is the reliable way.</p></details>
+    <details><summary>How long does it take?</summary><p>At Rapide (fast) speed, expect about one to two seconds per repost, plus the time each post takes to load.</p></details>
+    <details><summary>Chrome won't let me paste into the console</summary><p>That's a normal safeguard. Type <code>allow pasting</code> in the console, press Enter, then paste again.</p></details>
+    <details><summary>The “Échecs” (failed) counter keeps going up</summary><p>The script checks every removal. If one doesn't go through, it retries more slowly, then lowers the speed on its own. If failures continue, TikTok is temporarily limiting you: wait about 15 minutes and restart at Normale speed.</p></details>
+    <details><summary>The script can't find the buttons anymore</summary><p>TikTok changes its site regularly. Open an <a href="https://github.com/MLaminekane/tiktok-repost-cleaner/issues">issue on GitHub</a> with a screenshot of the “You reposted” label and the pop-up that opens on hover, without personal information.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <span>Independent tool, not affiliated with TikTok.</span>
+  <a href="https://github.com/MLaminekane/tiktok-repost-cleaner">Source code</a>
+  <a href="https://github.com/MLaminekane/tiktok-repost-cleaner/blob/main/LICENSE">MIT licence</a>
+  <a href="../" hreflang="fr" lang="fr">Version française</a>
+</footer>
+<script src="../assets/payload.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

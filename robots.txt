@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tiktok-repost-cleaner-rho.vercel.app/sitemap.xml
