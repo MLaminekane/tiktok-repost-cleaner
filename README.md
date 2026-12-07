@@ -2,7 +2,7 @@
 
 TikTok ne permet de retirer ses republications (reposts) qu'une par une. Ce petit script le fait pour toi, automatiquement, directement dans ton navigateur.
 
-> Outil indépendant, sans lien avec TikTok ni approuvé par TikTok. Utilise-le sur ton propre compte, à tes risques.
+> Outil indépendant, sans lien avec TikTok ni approuvé par TikTok. 
 
 ## Utilisation
 
